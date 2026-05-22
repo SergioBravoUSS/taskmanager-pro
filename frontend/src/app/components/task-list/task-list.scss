@@ -1,0 +1,151 @@
+.task-page {
+    min-height: 100vh;
+    padding: 32px;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: #2563eb;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #64748b;
+}
+
+.refresh-button {
+    border: 0;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.info-card,
+.error-card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.error-card {
+    color: #b91c1c;
+}
+
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.task-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.task-card.completed {
+    border-color: #22c55e;
+}
+
+.task-card.expired {
+    border-color: #ef4444;
+}
+
+.task-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.task-card p {
+    margin: 0;
+    color: #64748b;
+}
+
+.priority {
+    height: fit-content;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.priority.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.task-meta {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.remaining {
+    margin-top: 16px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.warning {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .task-page {
+        padding: 20px;
+    }
+
+    .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .refresh-button {
+        width: 100%;
+    }
+}

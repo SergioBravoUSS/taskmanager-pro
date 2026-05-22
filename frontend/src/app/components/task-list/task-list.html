@@ -1,0 +1,58 @@
+<section class="task-page">
+    <header class="task-header">
+        <div>
+            <p class="eyebrow">TaskManager Pro</p>
+            <h1>Gestión de tareas</h1>
+            <p class="subtitle">
+                Listado de tareas obtenido desde la API REST conectada a SQLite.
+            </p>
+        </div>
+
+        <button type="button" class="refresh-button" (click)="loadTasks()">
+            Actualizar
+        </button>
+    </header>
+
+    <div *ngIf="loading" class="info-card">
+        Cargando tareas...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-card">
+        {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && tasks.length === 0" class="info-card">
+        No existen tareas registradas.
+    </div>
+
+    <div class="task-grid" *ngIf="!loading && tasks.length > 0">
+        <article class="task-card" *ngFor="let task of tasks" [class.completed]="task.status === 'COMPLETADA'"
+            [class.expired]="getRemainingTime(task.dueDate) === 'Vencida'">
+            <div class="task-card-header">
+                <div>
+                    <h2>{{ task.title }}</h2>
+                    <p>{{ task.description }}</p>
+                </div>
+
+                <span class="priority" [class.high]="task.priority === 'ALTA'">
+                    {{ task.priority }}
+                </span>
+            </div>
+
+            <div class="task-meta">
+                <span>Estado: {{ task.status }}</span>
+                <span>Creada: {{ task.createdAt | date : 'dd/MM/yyyy HH:mm' }}</span>
+                <span>Vence: {{ task.dueDate | date : 'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+
+            <div class="remaining">
+                Tiempo restante:
+                <strong>{{ getRemainingTime(task.dueDate) }}</strong>
+            </div>
+
+            <div *ngIf="isNearDueDate(task.dueDate)" class="warning">
+                Esta tarea está próxima a vencer.
+            </div>
+        </article>
+    </div>
+</section>
