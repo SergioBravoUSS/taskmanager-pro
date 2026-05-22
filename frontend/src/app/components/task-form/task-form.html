@@ -1,1 +1,52 @@
-<p>task-form works!</p>
+<section class="form-card">
+    <div class="form-header">
+        <p class="eyebrow">Nueva tarea</p>
+        <h2>Agregar tarea</h2>
+        <p>Completa los datos para registrar una nueva tarea en el sistema.</p>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+        <div class="form-field">
+            <label for="title">Título</label>
+            <input id="title" type="text" formControlName="title" placeholder="Ej: Preparar informe semanal" />
+
+            <small *ngIf="title?.invalid && (title?.touched || submitted)">
+                El título es obligatorio y debe tener al menos 3 caracteres.
+            </small>
+        </div>
+
+        <div class="form-field">
+            <label for="description">Descripción</label>
+            <textarea id="description" rows="3" formControlName="description"
+                placeholder="Describe brevemente la tarea"></textarea>
+
+            <small *ngIf="description?.invalid && (description?.touched || submitted)">
+                La descripción es obligatoria y debe tener al menos 5 caracteres.
+            </small>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="priority">Prioridad</label>
+                <select id="priority" formControlName="priority">
+                    <option value="BAJA">Baja</option>
+                    <option value="MEDIA">Media</option>
+                    <option value="ALTA">Alta</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="dueDate">Fecha de vencimiento</label>
+                <input id="dueDate" type="datetime-local" formControlName="dueDate" />
+
+                <small *ngIf="dueDate?.invalid && (dueDate?.touched || submitted)">
+                    La fecha de vencimiento es obligatoria.
+                </small>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-button">
+            Guardar tarea
+        </button>
+    </form>
+</section>

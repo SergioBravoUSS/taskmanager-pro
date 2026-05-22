@@ -3,17 +3,20 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 
 import { Task } from '../../models/task';
 import { TaskService } from '../../services/task';
+import { TaskForm } from '../task-form/task-form';
 
 @Component({
   selector: 'app-task-list',
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, TaskForm],
   templateUrl: './task-list.html',
   styleUrl: './task-list.scss',
 })
 export class TaskList implements OnInit {
   tasks: Task[] = [];
   loading = false;
+  saving = false;
   errorMessage = '';
+  successMessage = '';
 
   constructor(
     private readonly taskService: TaskService,
@@ -21,38 +24,46 @@ export class TaskList implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('TaskList iniciado');
     this.loadTasks();
   }
 
   loadTasks(): void {
-    console.log('Intentando cargar tareas desde la API...');
-
     this.loading = true;
     this.errorMessage = '';
+    this.successMessage = '';
     this.changeDetectorRef.detectChanges();
 
     this.taskService.getTasks().subscribe({
       next: (tasks) => {
-        console.log('Tareas recibidas desde API:', tasks);
-
         this.tasks = tasks;
         this.loading = false;
-        this.errorMessage = '';
-
         this.changeDetectorRef.detectChanges();
       },
       error: (error) => {
         console.error('Error al cargar tareas:', error);
-
-        this.tasks = [];
         this.errorMessage = 'No se pudieron cargar las tareas desde la API.';
         this.loading = false;
-
         this.changeDetectorRef.detectChanges();
       },
-      complete: () => {
-        console.log('Petición finalizada');
+    });
+  }
+
+  onCreateTask(task: Task): void {
+    this.saving = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.taskService.createTask(task).subscribe({
+      next: () => {
+        this.successMessage = 'Tarea creada correctamente.';
+        this.saving = false;
+        this.loadTasks();
+      },
+      error: (error) => {
+        console.error('Error al crear tarea:', error);
+        this.errorMessage = 'No se pudo crear la tarea.';
+        this.saving = false;
+        this.changeDetectorRef.detectChanges();
       },
     });
   }

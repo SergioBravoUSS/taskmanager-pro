@@ -13,6 +13,16 @@
         </button>
     </header>
 
+    <app-task-form (saveTask)="onCreateTask($event)"></app-task-form>
+
+    <div *ngIf="saving" class="info-card">
+        Guardando tarea...
+    </div>
+
+    <div *ngIf="successMessage" class="success-card">
+        {{ successMessage }}
+    </div>
+
     <div *ngIf="loading" class="info-card">
         Cargando tareas...
     </div>
@@ -34,7 +44,8 @@
                     <p>{{ task.description }}</p>
                 </div>
 
-                <span class="priority" [class.high]="task.priority === 'ALTA'">
+                <span class="priority" [class.high]="task.priority === 'ALTA'"
+                    [class.medium]="task.priority === 'MEDIA'" [class.low]="task.priority === 'BAJA'">
                     {{ task.priority }}
                 </span>
             </div>
