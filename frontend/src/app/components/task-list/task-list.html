@@ -4,7 +4,7 @@
             <p class="eyebrow">TaskManager Pro</p>
             <h1>Gestión de tareas</h1>
             <p class="subtitle">
-                Listado de tareas obtenido desde la API REST conectada a SQLite.
+                Aplicación Angular conectada a una API REST con SQLite.
             </p>
         </div>
 
@@ -15,29 +15,83 @@
 
     <app-task-form (saveTask)="onCreateTask($event)"></app-task-form>
 
-    <div *ngIf="saving" class="info-card">
-        Guardando tarea...
-    </div>
+    <section class="report-card">
+        <div>
+            <p class="eyebrow">Informe visual</p>
+            <h2>Resumen de avance</h2>
+            <p>
+                Completadas: {{ completedTasks }} | Pendientes: {{ pendingTasks }} |
+                Vencidas: {{ expiredTasks }}
+            </p>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-label">
+                <span>Completadas</span>
+                <strong>{{ completedPercentage }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="completedPercentage"></div>
+            </div>
+
+            <p class="pending-text">
+                Pendientes / vencidas: {{ pendingPercentage }}%
+            </p>
+        </div>
+
+        <button type="button" class="export-button" (click)="exportCsv()">
+            Exportar informe CSV
+        </button>
+    </section>
+
+    <section class="filter-card">
+        <div class="filter-field">
+            <label>Buscar por palabra clave</label>
+            <input type="text" [(ngModel)]="searchTerm" placeholder="Buscar por título o descripción" />
+        </div>
+
+        <div class="filter-field">
+            <label>Estado</label>
+            <select [(ngModel)]="statusFilter">
+                <option value="TODAS">Todas</option>
+                <option value="PENDIENTE">Pendiente</option>
+                <option value="COMPLETADA">Completada</option>
+                <option value="VENCIDA">Vencida</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label>Prioridad</label>
+            <select [(ngModel)]="priorityFilter">
+                <option value="TODAS">Todas</option>
+                <option value="BAJA">Baja</option>
+                <option value="MEDIA">Media</option>
+                <option value="ALTA">Alta</option>
+            </select>
+        </div>
+    </section>
+
+    <div *ngIf="saving" class="info-card">Guardando tarea...</div>
 
     <div *ngIf="successMessage" class="success-card">
         {{ successMessage }}
     </div>
 
-    <div *ngIf="loading" class="info-card">
-        Cargando tareas...
-    </div>
+    <div *ngIf="loading" class="info-card">Cargando tareas...</div>
 
     <div *ngIf="errorMessage" class="error-card">
         {{ errorMessage }}
     </div>
 
-    <div *ngIf="!loading && tasks.length === 0" class="info-card">
-        No existen tareas registradas.
+    <div *ngIf="!loading && filteredTasks.length === 0" class="info-card">
+        No existen tareas para los filtros seleccionados.
     </div>
 
-    <div class="task-grid" *ngIf="!loading && tasks.length > 0">
-        <article class="task-card" *ngFor="let task of tasks" [class.completed]="task.status === 'COMPLETADA'"
-            [class.expired]="getRemainingTime(task.dueDate) === 'Vencida'">
+    <div class="task-grid" *ngIf="!loading && filteredTasks.length > 0">
+        <article class="task-card" *ngFor="let task of filteredTasks"
+            [class.completed]="getRealStatus(task) === 'COMPLETADA'"
+            [class.expired]="getRealStatus(task) === 'VENCIDA'">
             <div class="task-card-header">
                 <div>
                     <h2>{{ task.title }}</h2>
@@ -51,7 +105,7 @@
             </div>
 
             <div class="task-meta">
-                <span>Estado: {{ task.status }}</span>
+                <span>Estado: {{ getRealStatus(task) }}</span>
                 <span>Creada: {{ task.createdAt | date : 'dd/MM/yyyy HH:mm' }}</span>
                 <span>Vence: {{ task.dueDate | date : 'dd/MM/yyyy HH:mm' }}</span>
             </div>
@@ -63,6 +117,20 @@
 
             <div *ngIf="isNearDueDate(task.dueDate)" class="warning">
                 Esta tarea está próxima a vencer.
+            </div>
+
+            <div class="task-actions">
+                <button type="button" class="complete-button" (click)="toggleStatus(task)">
+                    {{ task.status === 'COMPLETADA' ? 'Marcar pendiente' : 'Completar' }}
+                </button>
+
+                <button type="button" class="edit-button" (click)="editTask(task)">
+                    Editar
+                </button>
+
+                <button type="button" class="delete-button" (click)="deleteTask(task)">
+                    Eliminar
+                </button>
             </div>
         </article>
     </div>
